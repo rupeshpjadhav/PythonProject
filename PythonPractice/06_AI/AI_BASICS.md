@@ -219,7 +219,7 @@ A demo that works once is not enough. Before trusting an AI feature, check it:
 - measure how often the agent picks the right tool
 - watch cost and latency, both measured per request
 
-Python's `pytest` (used in `PythonPractice/API/`) is a good tool for these checks.
+Python's `pytest` (used in `PythonPractice/05_API/`) is a good tool for these checks.
 
 ---
 

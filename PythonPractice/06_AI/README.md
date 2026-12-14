@@ -28,8 +28,8 @@ Work through the files in order. Each one builds on the ideas in the one before.
 From the project root:
 
 ```bash
-python3 PythonPractice/AI/01_what_is_an_llm.py
-python3 PythonPractice/AI/04_rag_example.py
+python3 PythonPractice/06_AI/01_what_is_an_llm.py
+python3 PythonPractice/06_AI/04_rag_example.py
 ```
 
 Run them from any folder, as each file imports `llm_helper.py` from its own folder.
@@ -44,7 +44,7 @@ Run them from any folder, as each file imports `llm_helper.py` from its own fold
 
 2. Get an API key from the Anthropic Console and make it available in one of two ways:
    - export it in your terminal: `export ANTHROPIC_API_KEY=your_key_here`
-   - or create `PythonPractice/AI/.env` with the line `ANTHROPIC_API_KEY=your_key_here`
+   - or create `PythonPractice/06_AI/.env` with the line `ANTHROPIC_API_KEY=your_key_here`
 
 The `.env` file is listed in `.gitignore`, so the key stays out of git. Never paste a key into code.
 

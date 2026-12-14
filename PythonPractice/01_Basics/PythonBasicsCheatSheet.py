@@ -165,6 +165,14 @@ coords = (10, 20)
 print("tuple coords:", coords)
 x_pos, y_pos = coords               # unpacking
 print("unpacked:", x_pos, y_pos)
+
+# Packing and unpacking in brief (full examples in ../02_Advanced/PackingUnpackingExamples.py)
+packed = 1, 2, 3                    # packing: values grouped into a tuple
+first, *rest = packed               # star unpacking: rest becomes a list [2, 3]
+print("star unpacking:", first, rest)
+p, q = 7, 8                         # p and q unpacked from the packed tuple (7, 8)
+p, q = q, p                         # swap two values without a temporary variable
+print("swapped:", p, q)
 print("tuple count of 10:", (10, 20, 10).count(10))
 
 # A one-item tuple needs a trailing comma

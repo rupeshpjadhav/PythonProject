@@ -8,7 +8,7 @@ object-oriented programming. It uses only the Python standard library.
 From the repository root, run:
 
 ```text
-python3 PythonPractice/MiniProject/library_management.py
+python3 PythonPractice/08_MiniProject/library_management.py
 ```
 
 Choose a menu number and follow the prompts. Add books or magazines, register

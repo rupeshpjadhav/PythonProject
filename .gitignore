@@ -1,4 +1,4 @@
 .env
-PythonPractice/API/reports/*.html
+PythonPractice/05_API/reports/*.html
 .DS_Store
-PythonPractice/API/.DS_Store
+PythonPractice/05_API/.DS_Store

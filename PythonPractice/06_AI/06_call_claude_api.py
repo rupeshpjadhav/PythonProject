@@ -2,7 +2,7 @@
 # To use a real model, you need three things:
 #   1. the anthropic package:      pip install anthropic
 #   2. an API key from the Anthropic Console, stored as ANTHROPIC_API_KEY
-#      (either export it in your terminal, or put it in PythonPractice/AI/.env)
+#      (either export it in your terminal, or put it in PythonPractice/06_AI/.env)
 #   3. a model name, such as claude-haiku-5-5
 #
 # Never write your API key directly in code, and never commit it to git.

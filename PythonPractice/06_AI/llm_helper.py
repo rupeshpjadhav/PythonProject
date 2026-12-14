@@ -11,7 +11,7 @@ import os
 
 try:
     from dotenv import load_dotenv
-    # Load PythonPractice/AI/.env if it exists. The .env file is listed in .gitignore,
+    # Load PythonPractice/06_AI/.env if it exists. The .env file is listed in .gitignore,
     # so your key stays on your computer and out of git.
     # load_dotenv() reads lines like KEY=value and puts them into os.environ.
     load_dotenv(os.path.join(os.path.dirname(__file__), ".env"))

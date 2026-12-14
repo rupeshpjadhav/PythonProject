@@ -197,4 +197,100 @@ def safe_get_value(d, key):
 print("Safe Get Value:", safe_get_value(merged_dict, 'a'))
 print("Safe Get Value:", safe_get_value(merged_dict, 'non_existent_key'))
 
+# -------------------------------------------------------------------
+# Nested structures: dictionaries, lists, and combinations
+# -------------------------------------------------------------------
+# Real data often has more than one level. Read nested values left to right,
+# one key or index at a time: data["outer"]["inner"][0]
+
+# 1. Dictionary inside a dictionary
+# Each key holds another dictionary with its own keys.
+students = {
+    "alice": {"age": 21, "course": "Python", "marks": 88},
+    "ravi": {"age": 23, "course": "Java", "marks": 75},
+}
+
+print("\n--- Dictionary inside a dictionary ---")
+print("Alice's course:", students["alice"]["course"])   # two keys: first the student, then the field
+students["ravi"]["marks"] = 80                          # update a value inside the inner dictionary
+students["meera"] = {"age": 20, "course": "AI", "marks": 91}   # add a whole new inner dictionary
+
+for name, info in students.items():
+    print(f"{name}: marks {info['marks']}")
+
+# 2. List of dictionaries
+# A list holds several records. Each record is a dictionary with the same keys.
+# This is the usual shape for rows of data and for JSON responses from APIs.
+books = [
+    {"title": "Python Basics", "year": 2020, "available": True},
+    {"title": "Data Science", "year": 2022, "available": False},
+]
+
+print("\n--- List of dictionaries ---")
+print("First title:", books[0]["title"])        # index picks the record, then the key picks the field
+books[1]["available"] = True                    # update the second record
+
+for book in books:
+    print(f"{book['title']} ({book['year']})")
+
+# A list comprehension with a condition keeps only the matching records.
+available_books = [book for book in books if book["available"]]
+print("Available books:", available_books)
+
+# 3. Dictionary of lists
+# Each key holds a list, which is useful when one key has several values.
+scores = {
+    "alice": [88, 92, 79],
+    "ravi": [75, 80, 70],
+}
+
+print("\n--- Dictionary of lists ---")
+scores["alice"].append(95)                      # add a new score to alice's list
+average_ravi = sum(scores["ravi"]) / len(scores["ravi"])   # average of ravi's list
+print("Ravi's average:", round(average_ravi, 2))
+
+# 4. List inside a dictionary inside a list
+# Real data often mixes all three types. Each item is a dictionary with a list and another dictionary inside.
+classrooms = [
+    {
+        "name": "Python 101",
+        "students": ["alice", "ravi"],
+        "schedule": {"day": "Mon", "time": "10:00"},
+    },
+    {
+        "name": "AI Basics",
+        "students": ["meera"],
+        "schedule": {"day": "Wed", "time": "14:00"},
+    },
+]
+
+print("\n--- Mixed nesting ---")
+print("Second student of Python 101:", classrooms[0]["students"][1])
+print("AI Basics day:", classrooms[1]["schedule"]["day"])
+
+for classroom in classrooms:
+    print(f"{classroom['name']} meets on {classroom['schedule']['day']} at {classroom['schedule']['time']}")
+
+# 5. Safe access in nested data
+# A plain d["key"] raises KeyError if the key is missing. get() at each level avoids the error.
+student = {"name": "alice", "address": {"city": "Pune"}}
+
+print("\n--- Safe nested access ---")
+print("City:", student.get("address", {}).get("city", "unknown"))   # Pune
+print("Phone:", student.get("phone", {}).get("number", "no phone"))  # no phone
+
+# 6. Copying nested data
+# copy() only copies the top level, so inner dictionaries are still shared.
+# deepcopy() copies everything, so changing the copy leaves the original alone.
+import copy
+
+original = {"team": {"lead": "alice"}}
+shallow = original.copy()
+deep = copy.deepcopy(original)
+
+shallow["team"]["lead"] = "ravi"        # changes the shared inner dictionary
+print("After shallow copy change, original:", original)    # lead is now ravi
+deep["team"]["lead"] = "meera"          # changes only the deep copy
+print("After deep copy change, original:", original)       # still ravi
+
 
